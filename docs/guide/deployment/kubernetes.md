@@ -38,7 +38,7 @@ minikube image load sail:latest
 ```
 
 ```bash [k3d]
-k3d image import sail:latest
+k3d image import sail:latest --cluster sail
 ```
 
 ```bash [k3s]
@@ -53,13 +53,25 @@ docker save sail:latest | microk8s images import
 
 The following sections use [kind](https://kind.sigs.k8s.io/) as an example, but you can run Sail in other Kubernetes
 distributions of your choice.
-Run the following command to create a local Kubernetes cluster.
+Run one of the following commands to create a local Kubernetes cluster.
 
-```bash
+::: code-group
+
+```bash [kind]
 kind create cluster
 ```
 
-Alternatively, you can create a kind cluster with a custom configuration.
+```bash [minikube]
+minikube start
+```
+
+```bash [k3d]
+k3d cluster create sail
+```
+
+:::
+
+If you use kind, you can also create a cluster with a custom configuration.
 Here is an example.
 
 ```bash
@@ -74,9 +86,21 @@ kind create cluster --config k8s/kind-config.yaml
 
 Then load the Docker image into the cluster.
 
-```bash
+::: code-group
+
+```bash [kind]
 kind load docker-image sail:latest
 ```
+
+```bash [minikube]
+minikube image load sail:latest
+```
+
+```bash [k3d]
+k3d image import sail:latest --cluster sail
+```
+
+:::
 
 ## Running the Sail Server
 
@@ -87,7 +111,7 @@ Please refer to the [Changelog](/reference/changelog/) if the configuration ever
 
 :::
 
-Create a file `k8s/sail.yaml` with the following content.
+Use the provided `k8s/sail.yaml` manifest.
 
 ::: code-group
 
